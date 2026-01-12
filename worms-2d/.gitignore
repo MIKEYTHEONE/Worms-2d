@@ -1,0 +1,17 @@
+# Fichiers générés par la compilation
+target/
+*.class
+*.log
+
+# Fichiers des IDEs / éditeurs
+.idea/
+*.iml
+.vscode/
+*.swp
+
+# Fichiers temporaires du système
+.DS_Store
+Thumbs.db
+
+# Fichiers du site Maven
+/site/

@@ -1,0 +1,54 @@
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0 https://maven.apache.org/xsd/settings-1.0.0.xsd">
+
+  
+  <proxies>
+    <proxy>
+      <id>school-http</id>
+      <active>true</active>
+      <protocol>http</protocol>
+      <host>${env.PROXY_HOST}</host>
+      <port>${env.PROXY_PORT}</port>
+      <username>${env.PROXY_USER}</username>
+      <password>${env.PROXY_PASS}</password>
+      <nonProxyHosts>localhost|127.0.0.1|*.local|*.svc|*.cluster.local</nonProxyHosts>
+    </proxy>
+    <proxy>
+      <id>school-https</id>
+      <active>true</active>
+      <protocol>https</protocol>
+      <host>${env.PROXY_HOST}</host>
+      <port>${env.PROXY_PORT}</port>
+      <username>${env.PROXY_USER}</username>
+      <password>${env.PROXY_PASS}</password>
+      <nonProxyHosts>localhost|127.0.0.1|*.local|*.svc|*.cluster.local</nonProxyHosts>
+    </proxy>
+  </proxies>
+
+  <mirrors>
+    <mirror>
+      <id>google-mirror</id>
+      <name>Google Maven Central Mirror</name>
+      <url>https://maven-central.storage-download.googleapis.com/maven2/</url>
+      <mirrorOf>central</mirrorOf>
+    </mirror>
+    <mirror>
+      <id>repo1</id>
+      <name>repo1.maven.org</name>
+      <url>https://repo1.maven.org/maven2</url>
+      <mirrorOf>central</mirrorOf>
+    </mirror>
+  </mirrors>
+
+  <profiles>
+    <profile>
+      <id>default</id>
+      <activation><activeByDefault>true</activeByDefault></activation>
+      <properties>
+        <maven.wagon.http.retryHandler.count>5</maven.wagon.http.retryHandler.count>
+        <maven.wagon.httpconnectionManager.ttlSeconds>60</maven.wagon.httpconnectionManager.ttlSeconds>
+      </properties>
+    </profile>
+  </profiles>
+</settings>
